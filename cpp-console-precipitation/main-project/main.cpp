@@ -24,6 +24,11 @@ int main() {
 		cerr << "Ошибка: " << error << endl;
 		return 1;
 	}
+
+	cout << "Laboratory work #8. GIT\n";
+	cout << "Variant #3. Precipitation\n";
+	cout << "Author: Tatyana Vorobyova\n";
+	cout << "Group: 26ПИнж1д\n";
 	
 	cout << "------------------------------------------------------\n";
 	cout << "День\tМесяц\tКол-во\t\tХарактеристика\n";
