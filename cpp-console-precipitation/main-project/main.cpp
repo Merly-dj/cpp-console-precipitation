@@ -5,6 +5,7 @@
 #include "constants.h"
 #include "file_reader.h"
 #include "algorithms.h"
+#include "processing.h"
 
 using namespace std;
 
@@ -56,7 +57,7 @@ int main() {
 	cout << "Выберите метод сортировки (1 - Шейкерная, 2 - Быстрая): ";
 	cin >> sortChoice;
 
-	cout << "Выберите критерий сортировки (1 - по кол-ву осадков, 2 - по характеристике/месяцу/дню): ";
+	cout << "Выберите критерий сортировки (1 - по кол-ву осадков, 2 - по характеристике): ";
 	cin >> cmpChoice;
 
 	bool (*checkFuncs[])(precipitation*) = { checkRain, checkAmountLessThan1_5 };
@@ -81,8 +82,20 @@ int main() {
 		delete[] resultArray;
 	}
 
+	//kf,f95
+	int monthToFind = 0;
+	double totalForMonth = 0.0;
+
+	cout << "\nВведите номер месяца для подсчета суммы осадков (1-12): ";
+	cin >> monthToFind;
+
+	calculateMonthPrecipitation(resultArray, resultCount, monthToFind, totalForMonth);
+	cout << "Общее количество осадков за месяц " << monthToFind << ": "
+		<< fixed << setprecision(1) << totalForMonth << endl;
+
 	for (int i = 0; i < MAX_FILE_ROWS_COUNT; i++) {
 		delete data[i];
 	}
+
 	return 0;
 }
